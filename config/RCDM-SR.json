@@ -1,0 +1,95 @@
+{
+    "name": "RCDM-SR",
+    "phase": "train",
+    "gpu_ids": [
+        0
+    ],
+    "distributed": false,
+    "path": {
+        "log": "experiments/RCDM-SR/logs",
+        "tb_logger": "experiments/RCDM-SR/tb_logger",
+        "results": "experiments/RCDM-SR/results",
+        "checkpoint": "experiments/RCDM-SR/checkpoint",
+        "resume_state": null
+    },
+    "datasets": {
+        "train": {
+            "name": "ICPR_Single",
+            "mode": "LRHR",
+            "dataroot": "D:/ICPR/train",
+            "width": 224,
+            "height": 112,
+            "batch_size": 8,
+            "num_workers": 4,
+            "use_shuffle": true,
+            "max_samples": 1000
+        },
+        "val": {
+            "name": "ICPR_Single",
+            "mode": "LRHR",
+            "width": 224,
+            "height": 112,
+            "dataroot": "D:/ICPR/train"
+        }
+    },
+    "model": {
+        "which_model": "SR",
+        "finetune_norm": false,
+        "encoder": {
+            "in_channels": 3,
+            "mid_channels": 64,
+            "out_channels": 3,
+            "scale_factor": 2
+        },
+        "unet": {
+            "in_channel": 6,
+            "out_channel": 3,
+            "inner_channel": 64,
+            "channel_multiplier": [
+                1,
+                2,
+                4,
+                8,
+                8
+            ],
+            "attn_res": [
+                16
+            ],
+            "res_blocks": 2,
+            "dropout": 0.1
+        },
+        "beta_schedule": {
+            "train": {
+                "schedule": "linear",
+                "n_timestep": 1000,
+                "linear_start": 1e-6,
+                "linear_end": 1e-2
+            },
+            "val": {
+                "schedule": "linear",
+                "n_timestep": 1000,
+                "linear_start": 1e-6,
+                "linear_end": 1e-2
+            }
+        },
+        "diffusion": {
+            "image_size": 128,
+            "channels": 3,
+            "conditional": true
+        }
+    },
+    "train": {
+        "resume_training": false,
+        "n_iter": 10000,
+        "val_freq": 1000,
+        "save_checkpoint_freq": 2000,
+        "print_freq": 50,
+        "optimizer": {
+            "type": "adam",
+            "lr": 1e-4
+        }
+    },
+    "wandb": {
+        "project": "RCDM-SR"
+    }
+}

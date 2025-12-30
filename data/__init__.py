@@ -24,7 +24,13 @@ def create_dataloader(dataset, dataset_opt, phase):
 def create_dataset(dataset_opt, phase):
     """create dataset"""
     mode = dataset_opt['mode']
-    from data.LRHR import LRHRDataset as D
+    dataset_name = dataset_opt.get('name', 'MDLP')
+    
+    # Choose dataset class based on name
+    if dataset_name == 'ICPR':
+        from data.LRHR_ICPR import ICPRDataset as D
+    else:
+        from data.LRHR import LRHRDataset as D
     # dataset = D(dataroot=dataset_opt['dataroot'],
     #             datatype=dataset_opt['datatype'],
     #             l_resolution=dataset_opt['l_resolution'],
